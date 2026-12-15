@@ -1,17 +1,22 @@
 import path from 'node:path';
-import { defineConfig, mergeConfig } from 'vite';
-
-import config from 'react-native-builder-bob/vite-config';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 import pack from '../package.json' with { type: 'json' };
 
-export default defineConfig((env) =>
-  mergeConfig(config(env), {
-    resolve: {
-      alias: {
-        [pack.name]: path.resolve(import.meta.dirname, '..'),
-      },
-      conditions: ['react_native_nvecta_ads_tracker-source'],
-      dedupe: Object.keys(pack.peerDependencies),
+export default defineConfig(({ mode }) => ({
+  plugins: [react()],
+  define: {
+    __DEV__: JSON.stringify(mode !== 'production'),
+    global: 'globalThis',
+  },
+  resolve: {
+    alias: {
+      [pack.name]: path.resolve(import.meta.dirname, '../index.js'),
+      'react-native': 'react-native-web',
     },
-  })
-);
+    dedupe: ['react', 'react-dom', 'react-native-web'],
+  },
+  optimizeDeps: {
+    include: [pack.name],
+  },
+}));

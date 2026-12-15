@@ -1,3 +1,4 @@
+import RNNvectaAdsTracker
 import UIKit
 
 @main
@@ -6,6 +7,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
-    true
+    RNNvectaAdsTracker.start()
+    return true
   }
 }

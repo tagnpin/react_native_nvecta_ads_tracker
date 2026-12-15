@@ -10,10 +10,12 @@ const root = path.resolve(__dirname, '..');
  *
  * @type {import('metro-config').MetroConfig}
  */
-const config = withMetroConfig(getDefaultConfig(__dirname), {
+const defaults = getDefaultConfig(__dirname);
+defaults.resolver.nodeModulesPaths.push(path.join(__dirname, 'node_modules'));
+
+const config = withMetroConfig(defaults, {
   root,
   dirname: __dirname,
-  conditions: ['react_native_nvecta_ads_tracker-source'],
 });
 
 module.exports = config;
