@@ -10,7 +10,7 @@ Pod::Spec.new do |s|
   s.license      = package["license"]
   s.authors      = package["author"]
 
-  s.platform     = :ios, "15.1"
+  s.platform     = :ios, "14.0"
   s.source       = { :git => "https://github.com/tagnpin/react_native_nvecta_ads_tracker.git", :tag => "v#{s.version}" }
 
   s.swift_version = "5.0"
